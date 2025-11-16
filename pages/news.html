@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức - Pallet & Vật Tư Đóng Gói</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            background: transparent;
+        }
+
+        .breadcrumb-item {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            content: "/";
+            padding: 0 0.5rem;
+            color: #999;
+        }
+
+        .breadcrumb-item a {
+            color: #0066cc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb-item a:hover {
+            color: #004499;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-item.active {
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .news-main {
+            padding: 3rem 0;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ===== NEWS HEADER ===== */
+        .news-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== CATEGORY FILTER ===== */
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-filter::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-filter::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 2px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: #0066cc;
+            color: #0066cc;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .filter-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ===== NEWS GRID ===== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .news-card-image img {
+            transform: scale(1.1);
+        }
+
+        .news-card-content {
+            padding: 1.5rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-card-excerpt {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #999;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .meta-item svg {
+            opacity: 0.7;
+        }
+
+        /* ===== NEWS DETAIL ===== */
+        .news-detail-view {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            color: #333;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            background: #e9ecef;
+            transform: translateX(-4px);
+        }
+
+        .news-detail {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .news-detail-header {
+            margin-bottom: 2rem;
+        }
+
+        .news-detail-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+            margin: 1rem 0;
+        }
+
+        .news-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+        }
+
+        .news-detail-image {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-detail-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .news-detail-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .news-detail-content h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 2rem 0 1rem;
+        }
+
+        .news-detail-content h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .news-detail-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .news-detail-content ul,
+        .news-detail-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .news-detail-content li {
+            margin-bottom: 0.75rem;
+        }
+
+        .news-detail-content blockquote {
+            border-left: 4px solid #0066cc;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        .news-detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 3rem 0;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            color: #555;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: #0066cc;
+            color: white;
+        }
+
+        /* ===== RELATED NEWS ===== */
+        .related-news {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .related-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .news-detail-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-main {
+                padding: 2rem 0;
+            }
+
+            .news-header {
+                margin-bottom: 2rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .category-filter {
+                gap: 0.75rem;
+                margin-bottom: 2rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .news-card-title {
+                font-size: 1.1rem;
+            }
+
+            .news-detail-title {
+                font-size: 1.75rem;
+            }
+
+            .news-detail-content {
+                font-size: 1rem;
+            }
+
+            .news-detail-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .news-detail-content h3 {
+                font-size: 1.25rem;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-detail-meta {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .breadcrumb-section {
+                padding: 0.75rem 0;
+            }
+
+            .breadcrumb-item {
+                font-size: 0.85rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .news-card-image {
+                height: 200px;
+            }
+
+            .news-card-content {
+                padding: 1.25rem;
+            }
+
+            .back-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .news-detail-title {
+                font-size: 1.5rem;
+            }
+
+            .related-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
+                    <li class="breadcrumb-item active breadcrumb-category" aria-current="page">Tin tức</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="news-main">
+        <div class="container">
+            <!-- News List View -->
+            <div id="newsListView" class="news-list-view">
+                <div class="news-header">
+                    <h1 class="page-title">Tin Tức & Xu Hướng</h1>
+                    <p class="page-subtitle">Cập nhật thông tin mới nhất về pallet, thùng nhựa và vật tư đóng gói</p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">
+                        <span class="filter-icon">📋</span> Tất Cả
+                    </button>
+                    <button class="filter-btn" data-category="pallet">
+                        <span class="filter-icon">🏗️</span> Pallet
+                    </button>
+                    <button class="filter-btn" data-category="plastic">
+                        <span class="filter-icon">📦</span> Thùng Nhựa
+                    </button>
+                    <button class="filter-btn" data-category="packaging">
+                        <span class="filter-icon">📮</span> Vật Tư
+                    </button>
+                    <button class="filter-btn" data-category="trend">
+                        <span class="filter-icon">📈</span> Xu Hướng
+                    </button>
+                </div>
+
+                <!-- News Grid -->
+                <div class="news-grid" id="newsGrid">
+                    <!-- News items will be injected here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- News Detail View -->
+            <div id="newsDetailView" class="news-detail-view" style="display: none;">
+                <button class="back-btn" id="backBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Quay lại
+                </button>
+
+                <article class="news-detail">
+                    <div class="news-detail-header">
+                        <span class="news-category" id="detailCategory"></span>
+                        <h1 class="news-detail-title" id="detailTitle"></h1>
+                        <div class="news-detail-meta">
+                            <span class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path
+                                        d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                    <path d="M8 4V8L10.5 9.5" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <span id="detailDate"></span>
+                            </span>
+                            <span class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path
+                                        d="M8 8C9.65685 8 11 6.65685 11 5C11 3.34315 9.65685 2 8 2C6.34315 2 5 3.34315 5 5C5 6.65685 6.34315 8 8 8Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                    <path d="M2 14C2 11.7909 4.68629 10 8 10C11.3137 10 14 11.7909 14 14"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                </svg>
+                                <span id="detailAuthor"></span>
+                            </span>
+                            <span class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path
+                                        d="M2 5.33333C2 4.59695 2.59695 4 3.33333 4H12.6667C13.403 4 14 4.59695 14 5.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V5.33333Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                    <path d="M5.33333 2V4M10.6667 2V4M2 7.33333H14" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" />
+                                </svg>
+                                <span id="detailReadTime"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="news-detail-image">
+                        <img id="detailImage" src="" alt="">
+                    </div>
+
+                    <div class="news-detail-content" id="detailContent">
+                        <!-- Content will be injected here -->
+                    </div>
+
+                    <div class="news-detail-tags" id="detailTags">
+                        <!-- Tags will be injected here -->
+                    </div>
+
+                    <!-- Related News -->
+                    <div class="related-news">
+                        <h3 class="related-title">Tin Tức Liên Quan</h3>
+                        <div class="related-grid" id="relatedGrid">
+                            <!-- Related news will be injected here -->
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/newsData.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../assets/js/contact.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>

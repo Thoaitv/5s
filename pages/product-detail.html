@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - Tấm Pallet Nhựa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        /* Product Main Section */
+        .product-main {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform 0.3s;
+        }
+
+        .main-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .thumbnail-slider {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .thumbnail-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .thumbnail-slider::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .thumbnail-slider::-webkit-scrollbar-thumb {
+            background: #007bff;
+            border-radius: 10px;
+        }
+
+        .thumbnail {
+            min-width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #007bff;
+            transform: translateY(-2px);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .product-specs {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .product-specs p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .product-specs strong {
+            color: #333;
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .price-label {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .price-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .contact-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        .phone-number i {
+            color: #ffd700;
+        }
+
+        /* Commitments */
+        .commitments {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .commitment-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .commitment-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .commitment-item i {
+            font-size: 24px;
+            color: #007bff;
+        }
+
+        .commitment-item div h4 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .commitment-item div p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .video-section h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Description Section */
+        .description-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .description-section h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .description-content {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .description-content p {
+            margin-bottom: 15px;
+        }
+
+        .description-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .description-images img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .description-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Related Products */
+        .related-products {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .related-products h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #007bff;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-card-body {
+            padding: 15px;
+        }
+
+        .product-card-body h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .product-card-body p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .product-card-body .view-detail {
+            color: #007bff;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-main {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .image-gallery {
+                position: static;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .product-info h1 {
+                font-size: 22px;
+            }
+
+            .commitments {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .price-value {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .main-image {
+                height: 250px;
+            }
+
+            .thumbnail {
+                min-width: 60px;
+                height: 60px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <div class="product-detail">
+        <div class="container">
+            <!-- Main Product Section -->
+            <div class="product-main">
+                <!-- Image Gallery -->
+                <div class="image-gallery">
+                    <div class="main-image">
+                        <img id="mainImg" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600"
+                            alt="Tấm Pallet Nhựa">
+                    </div>
+                    <div class="thumbnail-slider">
+                        <div class="thumbnail active"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600')">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600" alt="Ảnh 1">
+                        </div>
+                        <div class="thumbnail"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=600')">
+                            <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600" alt="Ảnh 2">
+                        </div>
+                        <div class="thumbnail"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600')">
+                            <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600" alt="Ảnh 3">
+                        </div>
+                        <div class="thumbnail"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=600')">
+                            <img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=600" alt="Ảnh 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 id="productName">Tấm Pallet Nhựa Cao Cấp</h1>
+
+                    <div class="product-specs">
+                        <p><strong>Kích thước:</strong> <span id="productSize">1200 x 1000 x 150mm</span></p>
+                        <p><strong>Màu sắc:</strong> <span id="productColor">Xanh dương, Đen, Xám</span></p>
+                        <p><strong>Tải trọng:</strong> <span id="productLoad">1500kg</span></p>
+                        <p><strong>Chất liệu:</strong> <span id="productMaterial">Nhựa HDPE nguyên sinh</span></p>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="price-label">Giá bán:</div>
+                        <div class="price-value">Liên Hệ Báo Giá</div>
+                        <button class="contact-btn" onclick="contactQuote()">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            Yêu Cầu Báo Giá
+                        </button>
+                        <div class="phone-number">
+                            <i class="fas fa-phone-alt"></i>
+                            <strong>Hotline: 0123 456 789</strong>
+                        </div>
+                    </div>
+
+                    <div class="commitments">
+                        <div class="commitment-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Cam Kết Chất Lượng</h4>
+                                <p>Sản phẩm chính hãng, bảo hành đầy đủ</p>
+                            </div>
+                        </div>
+                        <div class="commitment-item">
+                            <i class="fas fa-tags"></i>
+                            <div>
+                                <h4>Giá Cạnh Tranh</h4>
+                                <p>Giá tốt nhất thị trường</p>
+                            </div>
+                        </div>
+                        <div class="commitment-item">
+                            <i class="fas fa-file-invoice"></i>
+                            <div>
+                                <h4>Xuất Hóa Đơn Rõ Ràng</h4>
+                                <p>VAT đầy đủ, minh bạch</p>
+                            </div>
+                        </div>
+                        <div class="commitment-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <div>
+                                <h4>Giao Hàng Toàn Quốc</h4>
+                                <p>Nhanh chóng, an toàn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <h2>
+                    <i class="fas fa-video"></i>
+                    Video Giới Thiệu Sản Phẩm
+                </h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="description-section">
+                <h2>Mô Tả Chi Tiết Sản Phẩm</h2>
+                <div class="description-content">
+                    <p><strong>Tấm Pallet Nhựa Cao Cấp</strong> là giải pháp lưu trữ và vận chuyển hàng hóa hiện đại,
+                        được
+                        ứng dụng rộng rãi trong các ngành công nghiệp, logistics, kho bãi và xuất nhập khẩu.</p>
+
+                    <p><strong>Đặc điểm nổi bật:</strong></p>
+                    <p>✓ Chất liệu nhựa HDPE nguyên sinh cao cấp, không độc hại, thân thiện môi trường</p>
+                    <p>✓ Khả năng chịu lực tốt, tải trọng lên đến 1500kg</p>
+                    <p>✓ Chống thấm nước, chống mối mọt, bền bỉ với thời gian</p>
+                    <p>✓ Thiết kế tối ưu, dễ dàng vận chuyển bằng xe nâng</p>
+                    <p>✓ Sử dụng lâu dài, tiết kiệm chi phí</p>
+
+                    <p><strong>Ứng dụng:</strong></p>
+                    <p>• Lưu trữ hàng hóa trong kho bãi, siêu thị</p>
+                    <p>• Vận chuyển hàng hóa xuất nhập khẩu</p>
+                    <p>• Sử dụng trong nhà máy, xí nghiệp sản xuất</p>
+                    <p>• Ngành thực phẩm, dược phẩm, hóa chất</p>
+
+                    <div class="description-images">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400" alt="Chi tiết 1">
+                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=400" alt="Chi tiết 2">
+                        <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=400" alt="Chi tiết 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>Sản Phẩm Tương Tự</h2>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            {
+                id: 1,
+                name: "Tấm Pallet Nhựa Cao Cấp",
+                size: "1200 x 1000 x 150mm",
+                color: "Xanh dương, Đen, Xám",
+                load: "1500kg",
+                material: "Nhựa HDPE nguyên sinh",
+                images: [
+                    "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600",
+                    "https://images.unsplash.com/photo-1553413077-190dd305871c?w=600",
+                    "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600",
+                    "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=600"
+                ]
+            },
+            {
+                id: 2,
+                name: "Thùng Nhựa Đặc B4",
+                size: "610 x 420 x 310mm",
+                color: "Xanh dương, Đỏ",
+                load: "50kg",
+                material: "Nhựa PP",
+                images: [
+                    "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600"
+                ]
+            },
+            {
+                id: 3,
+                name: "Thùng Nhựa Hở HS025",
+                size: "530 x 380 x 280mm",
+                color: "Xanh lá, Vàng",
+                load: "40kg",
+                material: "Nhựa PP",
+                images: [
+                    "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=600"
+                ]
+            },
+            {
+                id: 4,
+                name: "Màng Stretch PE",
+                size: "500mm x 300m",
+                color: "Trong suốt",
+                load: "N/A",
+                material: "PE",
+                images: [
+                    "https://images.unsplash.com/photo-1553413077-190dd305871c?w=600"
+                ]
+            }
+        ];
+
+        // Change main image
+        function changeImage(element, imageUrl) {
+            document.getElementById('mainImg').src = imageUrl;
+
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // Load related products
+        function loadRelatedProducts() {
+            const relatedContainer = document.getElementById('relatedProducts');
+            const relatedProducts = products.slice(1); // Skip first product (current product)
+
+            relatedContainer.innerHTML = relatedProducts.map(product => `
+                <div class="product-card" onclick="loadProduct(${product.id})">
+                    <img src="${product.images[0]}" alt="${product.name}">
+                    <div class="product-card-body">
+                        <h3>${product.name}</h3>
+                        <p>Kích thước: ${product.size}</p>
+                        <span class="view-detail">Xem chi tiết <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load product details
+        function loadProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productSize').textContent = product.size;
+            document.getElementById('productColor').textContent = product.color;
+            document.getElementById('productLoad').textContent = product.load;
+            document.getElementById('productMaterial').textContent = product.material;
+
+            // Update images
+            const mainImg = document.getElementById('mainImg');
+            mainImg.src = product.images[0];
+
+            // Update thumbnails
+            const thumbnailSlider = document.querySelector('.thumbnail-slider');
+            thumbnailSlider.innerHTML = product.images.map((img, index) => `
+                <div class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeImage(this, '${img}')">
+                    <img src="${img}" alt="Ảnh ${index + 1}">
+                </div>
+            `).join('');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Contact for quote
+        function contactQuote() {
+            alert('Cảm ơn bạn đã quan tâm! Vui lòng liên hệ: 0123 456 789 hoặc email: info@example.com');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            loadRelatedProducts();
+        });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
